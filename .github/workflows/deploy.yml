@@ -1,0 +1,82 @@
+name: Deploy Website
+
+on:
+  push:
+    branches:
+      - main
+
+env:
+  SITE_DIR: site
+
+permissions:
+  contents: read
+  pages: write
+  id-token: write
+
+jobs:
+
+  validate:
+
+    runs-on: ubuntu-latest
+
+    steps:
+
+      - name: Checkout Code
+        uses: actions/checkout@v4
+
+      - name: Check Files
+        run: |
+
+          test -s $SITE_DIR/index.html || {
+          echo "index.html missing";
+          exit 1;
+          }
+
+          test -s $SITE_DIR/styles.css || {
+          echo "styles.css missing";
+          exit 1;
+          }
+
+          test -s $SITE_DIR/app.js || {
+          echo "app.js missing";
+          exit 1;
+          }
+
+      - name: Check Heading
+        run: |
+          grep -q "Service Status Dashboard" $SITE_DIR/index.html || {
+          echo "Heading missing";
+          exit 1;
+          }
+
+      - name: Check Form ID
+        run: |
+          grep -q 'id="incident-form"' $SITE_DIR/index.html || {
+          echo "incident-form missing";
+          exit 1;
+          }
+
+      - name: JavaScript Syntax Check
+        run: |
+          node --check $SITE_DIR/app.js
+
+      - name: Upload Artifact
+        uses: actions/upload-pages-artifact@v3
+        with:
+          path: site
+
+  deploy:
+
+    needs: validate
+
+    runs-on: ubuntu-latest
+
+    environment:
+      name: github-pages
+      url: ${{ steps.deployment.outputs.page_url }}
+
+    steps:
+
+      - name: Deploy
+        id: deployment
+        uses: actions/deploy-pages@v4

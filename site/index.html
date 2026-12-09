@@ -1,0 +1,91 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Service Status Dashboard</title>
+    <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+
+<div class="container">
+
+    <header>
+        <div>
+            <h1>Service Status Dashboard</h1>
+            <p>IT Operations · Demo Environment</p>
+        </div>
+
+        <span class="release">Release v1</span>
+    </header>
+
+    <section class="summary">
+        <h2>Some services are affected</h2>
+
+        <div class="counts">
+            <div class="card operational">1 Operational</div>
+            <div class="card degraded">1 Degraded</div>
+            <div class="card outage">1 Outage</div>
+        </div>
+    </section>
+
+    <section>
+        <div class="filter-box">
+            <h2>Service Status</h2>
+
+            <select id="statusFilter">
+                <option>All statuses</option>
+                <option>Operational</option>
+                <option>Degraded</option>
+                <option>Outage</option>
+            </select>
+        </div>
+
+        <table>
+            <thead>
+            <tr>
+                <th>Service</th>
+                <th>Status</th>
+                <th>Latest Update</th>
+            </tr>
+            </thead>
+
+            <tbody id="serviceTable"></tbody>
+        </table>
+
+        <p id="emptyMessage"></p>
+    </section>
+
+    <section class="form-section">
+        <h2>Report an Incident</h2>
+
+        <form id="incident-form">
+
+            <label>Service</label>
+            <select id="service">
+                <option value="">Select a service</option>
+                <option>Employee Portal</option>
+                <option>Payments API</option>
+                <option>Notification Service</option>
+            </select>
+
+            <span class="error" id="serviceError"></span>
+
+            <label>Incident Summary</label>
+            <textarea id="summary"></textarea>
+
+            <span class="error" id="summaryError"></span>
+
+            <button type="submit">Submit Demo Report</button>
+
+            <p id="message"></p>
+
+        </form>
+    </section>
+
+</div>
+
+<script src="app.js"></script>
+
+</body>
+</html>

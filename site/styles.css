@@ -1,0 +1,130 @@
+body{
+    font-family: Arial, sans-serif;
+    background:#f4f4f4;
+    margin:0;
+}
+
+.container{
+    max-width:1000px;
+    margin:auto;
+    padding:20px;
+}
+
+header{
+    background:#14213d;
+    color:white;
+    padding:20px;
+    border-radius:8px;
+    display:flex;
+    justify-content:space-between;
+    align-items:center;
+}
+
+.release{
+    background:#3b82f6;
+    padding:8px 15px;
+    border-radius:20px;
+}
+
+.summary{
+    margin-top:20px;
+    background:white;
+    padding:20px;
+    border-radius:8px;
+}
+
+.counts{
+    display:flex;
+    gap:10px;
+    flex-wrap:wrap;
+}
+
+.card{
+    flex:1;
+    padding:15px;
+    font-weight:bold;
+    border-radius:8px;
+}
+
+.operational{
+    background:#d1fae5;
+    color:green;
+}
+
+.degraded{
+    background:#fef3c7;
+    color:#b45309;
+}
+
+.outage{
+    background:#fee2e2;
+    color:red;
+}
+
+table{
+    width:100%;
+    border-collapse:collapse;
+    background:white;
+    margin-top:20px;
+}
+
+th,td{
+    border:1px solid #ddd;
+    padding:10px;
+}
+
+.filter-box{
+    margin-top:20px;
+    display:flex;
+    justify-content:space-between;
+}
+
+.form-section{
+    background:white;
+    margin-top:20px;
+    padding:20px;
+    border-radius:8px;
+}
+
+label{
+    display:block;
+    margin-top:10px;
+}
+
+select,
+textarea{
+    width:100%;
+    padding:10px;
+    margin-top:5px;
+}
+
+button{
+    margin-top:15px;
+    padding:10px 20px;
+    background:#2563eb;
+    color:white;
+    border:none;
+    cursor:pointer;
+}
+
+.error{
+    color:red;
+    display:block;
+    margin-top:5px;
+}
+
+#message{
+    color:green;
+    margin-top:10px;
+}
+
+@media(max-width:768px){
+
+header{
+    flex-direction:column;
+}
+
+.filter-box{
+    flex-direction:column;
+}
+}
